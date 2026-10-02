@@ -1,0 +1,68 @@
+# ========================================
+# Автоконвертация переносов строк
+# ========================================
+
+# По умолчанию: автоконвертация (как и было)
+* text=auto
+
+# Текстовые файлы проекта — всегда LF в репозитории, CRLF в рабочей копии
+*.cs     text diff=csharp
+*.json   text
+*.yaml   text
+*.yml    text
+*.xml    text
+*.txt    text
+*.md     text
+*.cfg    text
+*.config text
+*.asmdef text
+*.inputactions text
+
+# Unity-файлы сцен, префабов, ассетов — тоже текстовые (Force Text)
+*.unity  text
+*.prefab text
+*.asset  text
+*.mat    text
+*.anim   text
+*.controller text
+*.overrideController text
+
+# Shell-скрипты — всегда LF (иначе не запустятся на Linux/Mac)
+*.sh     text eol=lf
+*.bash   text eol=lf
+
+# Batch-файлы Windows — всегда CRLF
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Визуальные конфиги (для Rider/VS)
+.vsconfig text
+
+# ========================================
+# Git LFS — большие бинарные файлы
+# ========================================
+
+# Изображения (спрайты, текстуры)
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+
+# Аудио
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+
+# Видео (кат-сцены)
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# 3D-модели (если вдруг понадобятся)
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+
+# Шрифты
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text

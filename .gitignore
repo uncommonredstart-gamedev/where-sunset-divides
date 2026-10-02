@@ -1,0 +1,72 @@
+# ========================================
+# Unity .gitignore
+# ========================================
+
+# Кэш и временные файлы Unity (НЕ коммитить)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+
+# Memory Captures
+/[Mm]emoryCaptures/
+
+# Recordings
+/[Rr]ecordings/
+
+# Asset Store tools
+/[Aa]sset[Ss]tore[Tt]ools/
+
+# Visual Studio / Rider
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity3D generated meta files (только если НЕ Force Text)
+# *.pidb.meta
+# *.pdb.meta
+# *.mdb.meta
+
+# Crashlytics
+sysinfo.txt
+
+# Builds
+*.exe
+*.dll
+*.pdb
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Unity Package Manager
+# (packages-lock.json коммитим, manifest.json коммитим)
+# Но кэш пакетов — нет
+/Packages/packages-lock.json
+
+# Gradle
+*.gradle
