@@ -47,11 +47,8 @@ TagManager:
   - name: Ground
     uniqueID: 1441815317
     locked: 0
-  - name: Objects
+  - name: GameWorld
     uniqueID: 2538497011
-    locked: 0
-  - name: Characters
-    uniqueID: 2131291679
     locked: 0
   - name: Foreground
     uniqueID: 545726137
