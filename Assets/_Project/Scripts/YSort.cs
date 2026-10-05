@@ -53,7 +53,7 @@ public class YSort : MonoBehaviour
         spriteRenderer.sortingOrder = order;
     }
 
-    //Визуальный маркер в редакторе
+    // Визуальный маркер в редакторе
     private void OnDrawGizmos()
     {
         // Если якорь назначен, рисуем вокруг него маленький розовый круг
