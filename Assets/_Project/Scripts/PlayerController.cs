@@ -60,6 +60,13 @@ public class PlayerController : MonoBehaviour
     private void OnInteract(InputAction.CallbackContext context)
     {
         Debug.Log("Игрок попытался провзаимодействовать!");
+
+        // Получаем позицию мыши на экране и переводим её в координаты игрового мира
+        Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
+        Vector2 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
+
+        // Активируем глобальное событие взаимодействия
+        GameEvents.PlayerInteract(mouseWorldPosition);
     }
 
     private void FixedUpdate()
@@ -130,11 +137,8 @@ public class PlayerController : MonoBehaviour
             //Vector2 slideDirection = Vector2.Project(direction, normal);
         }
 
-        // ПРоверка застревания
+        // Проверка застревания
         CheckAndResolveStuck();
-
-        //Vector2 targetPosition = rb.position + moveInput * moveSpeed * Time.fixedDeltaTime;
-        //rb.MovePosition(targetPosition);
     }
 
     /// <summary>

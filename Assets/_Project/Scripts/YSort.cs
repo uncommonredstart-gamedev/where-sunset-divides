@@ -17,6 +17,10 @@ public class YSort : MonoBehaviour
     [Tooltip("Смещение по Y для точной настройки (если спрайт отцентрирован не по ногам)")]
     public float offsetY = 0f;
 
+    [Header("Приоритет отрисовки")]
+    [Tooltip("Смещение итогового порядка отрисовки. Полезно для предметов, которые должны быть видны поверх своих родителей (например, лут на дереве).")]
+    public int orderOffset = 0;
+
     private SpriteRenderer spriteRenderer;
     private int baseLayerValue;
 
@@ -46,7 +50,7 @@ public class YSort : MonoBehaviour
         }
 
         // Вычисляем порядок отрисовки
-        int order = Mathf.RoundToInt(-sortY * sortMultiplier);
+        int order = Mathf.RoundToInt(-sortY * sortMultiplier) + orderOffset;
 
         // Применяем настройки
         spriteRenderer.sortingLayerID = baseLayerValue;
