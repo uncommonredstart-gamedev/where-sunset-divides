@@ -91,8 +91,52 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         {
             ""name"": ""Day"",
             ""id"": ""e6aa1218-3156-43fd-928b-b71ad592f395"",
-            ""actions"": [],
-            ""bindings"": []
+            ""actions"": [
+                {
+                    ""name"": ""Click"",
+                    ""type"": ""Button"",
+                    ""id"": ""ae986612-853d-461b-b9cc-4b70502c79cb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""MousePosition"",
+                    ""type"": ""Value"",
+                    ""id"": ""109ee16e-6637-4024-b618-2dd76963612f"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""afbad51e-85e3-448a-83c2-9318f616c21b"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Click"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e01a2456-4bd5-47e5-af27-00db1ba0f72a"",
+                    ""path"": ""<Mouse>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MousePosition"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         },
         {
             ""name"": ""Night"",
@@ -193,6 +237,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
 }");
         // Day
         m_Day = asset.FindActionMap("Day", throwIfNotFound: true);
+        m_Day_Click = m_Day.FindAction("Click", throwIfNotFound: true);
+        m_Day_MousePosition = m_Day.FindAction("MousePosition", throwIfNotFound: true);
         // Night
         m_Night = asset.FindActionMap("Night", throwIfNotFound: true);
         m_Night_Move = m_Night.FindAction("Move", throwIfNotFound: true);
@@ -278,6 +324,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     // Day
     private readonly InputActionMap m_Day;
     private List<IDayActions> m_DayActionsCallbackInterfaces = new List<IDayActions>();
+    private readonly InputAction m_Day_Click;
+    private readonly InputAction m_Day_MousePosition;
     /// <summary>
     /// Provides access to input actions defined in input action map "Day".
     /// </summary>
@@ -289,6 +337,14 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
         public DayActions(@PlayerInputActions wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Day/Click".
+        /// </summary>
+        public InputAction @Click => m_Wrapper.m_Day_Click;
+        /// <summary>
+        /// Provides access to the underlying input action "Day/MousePosition".
+        /// </summary>
+        public InputAction @MousePosition => m_Wrapper.m_Day_MousePosition;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -315,6 +371,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_DayActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_DayActionsCallbackInterfaces.Add(instance);
+            @Click.started += instance.OnClick;
+            @Click.performed += instance.OnClick;
+            @Click.canceled += instance.OnClick;
+            @MousePosition.started += instance.OnMousePosition;
+            @MousePosition.performed += instance.OnMousePosition;
+            @MousePosition.canceled += instance.OnMousePosition;
         }
 
         /// <summary>
@@ -326,6 +388,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="DayActions" />
         private void UnregisterCallbacks(IDayActions instance)
         {
+            @Click.started -= instance.OnClick;
+            @Click.performed -= instance.OnClick;
+            @Click.canceled -= instance.OnClick;
+            @MousePosition.started -= instance.OnMousePosition;
+            @MousePosition.performed -= instance.OnMousePosition;
+            @MousePosition.canceled -= instance.OnMousePosition;
         }
 
         /// <summary>
@@ -473,6 +541,20 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     /// <seealso cref="DayActions.RemoveCallbacks(IDayActions)" />
     public interface IDayActions
     {
+        /// <summary>
+        /// Method invoked when associated input action "Click" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnClick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MousePosition" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMousePosition(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Night" which allows adding and removing callbacks.
