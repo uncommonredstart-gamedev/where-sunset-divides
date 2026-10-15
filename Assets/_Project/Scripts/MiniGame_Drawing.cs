@@ -14,6 +14,13 @@ public class MiniGame_Drawing : MonoBehaviour
     [Tooltip("Минимальное расстояние между точками (для оптимизации)")]
     public float minDistanceBetweenPoints = 0.01f;
 
+    [Header("Эффект дрожания руки (Шум Перлина)")]
+    [Tooltip("Сила отклонения от курсора (в мировых единицах). Например, 0.05 - легкое дрожание, 0.15 - сильное")]
+    public float trembleAmplitude = 0.08f;
+
+    [Tooltip("Частота дрожания. 10-20 - медленное покачивание, 30-50 - нервная мелкая дрожь")]
+    public float trembleFrequency = 25f;
+
     [Header("Область рисования")]
     [Tooltip("Спрайт листа бумаги (для проверки границ)")]
     public SpriteRenderer paperSprite;
@@ -21,8 +28,22 @@ public class MiniGame_Drawing : MonoBehaviour
     [Tooltip("Спрайт, на котором рисуем (Drawing Canvas)")]
     public SpriteRenderer drawingCanvas;
 
+    [Tooltip("Визуальный курсор кисти (должен быть неактивен по умолчанию)")]
+    public GameObject brushCursor;
+
+    [Header("Логика замыкания фигуры")]
+    [Tooltip("Радиус стартовой точки (для гизмо в визуальном редакторе)")]
+    [SerializeField] private float firstDrawRadius = 0.5f;
+
+    // Флаг завершения игры
+    private bool hasFinished = false;
+
     private Texture2D drawingTexture;
+    private Vector2 firstDrawPosition = new Vector2(0f, 2f); // координаты первой точки рисования
+    private bool isCurrentStrokeFirstDraw = true; // флаг для отмечания координаты первой точки рисования
+    private bool isDrawOutsideFirstDrawRadius = false; // переменная, означающая, что игрок кистью вышел за пределы радиуса вокруг первой точки рисования, а значит допустимо говорить, что можно "замкнуть круг" и завершить мини-игру
     private Vector2 lastDrawPosition;
+    private Vector2 virtualMousePosition; // Позиция, которая трясется
     private bool isDrawing = false;
     private PlayerInputActions inputActions;
 
@@ -37,12 +58,18 @@ public class MiniGame_Drawing : MonoBehaviour
         inputActions.Day.Click.started += OnMouseDown;
         inputActions.Day.Click.canceled += OnMouseUp;
         inputActions.Day.Enable();
+
+        // Сбрасываем состояние при включении мини-игры
+        hasFinished = false;
+        ResetStrokeState();
     }
 
     private void OnDisable()
     {
         inputActions.Day.Click.started -= OnMouseDown;
         inputActions.Day.Click.canceled -= OnMouseUp;
+
+        Cursor.visible = true;
     }
 
     /// <summary>
@@ -50,7 +77,7 @@ public class MiniGame_Drawing : MonoBehaviour
     /// </summary>
     private void InitializeDrawingTexture()
     {
-        //Создаем текстуру размером 1024 на 1024
+        // Создаем текстуру размером 1024 на 1024
         int textureSize = 1024;
         drawingTexture = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, false);
 
@@ -73,20 +100,45 @@ public class MiniGame_Drawing : MonoBehaviour
     }
 
     /// <summary>
+    /// Сбрасывает логику текущего штриха (вызывается при отпускании мыши)
+    /// </summary>
+    private void ResetStrokeState()
+    {
+        isCurrentStrokeFirstDraw = true;
+        isDrawOutsideFirstDrawRadius = false;
+    }
+
+    /// <summary>
     /// Нажатие мыши - начало рисования
     /// </summary>
     private void OnMouseDown(InputAction.CallbackContext context)
     {
-        Vector2 mousePos = GetMouseWorldPosition();
-        Debug.Log($"Мышь нажата. Мировые координаты: {mousePos}");
+        // Блокируем ввод, если игра уже закончена
+        if (hasFinished) return;
 
-        // Проверяем, что клик в области бумаги
-        if (IsInsidePaper(mousePos))
+        Vector2 realMousePos = GetMouseWorldPosition();
+
+        if (IsInsidePaper(realMousePos))
         {
-            Debug.Log("Клик внутри бумаги! Начинаем рисовать.");
             isDrawing = true;
-            lastDrawPosition = mousePos;
-            DrawPoint(mousePos);
+
+            Cursor.visible = false; // Скрываем системный курсор
+
+            // Включаем визуальный курсор
+            if (brushCursor != null) brushCursor.SetActive(true);
+
+            // Инициализируем виртуальную позицию реальной позицией мыши
+            virtualMousePosition = realMousePos;
+            lastDrawPosition = virtualMousePosition;
+
+            // === ИСПРАВЛЕНО: Запоминаем точку начала текущего штриха ===
+            if (isCurrentStrokeFirstDraw)
+            {
+                firstDrawPosition = realMousePos;
+                isCurrentStrokeFirstDraw = false;
+            }
+
+            DrawPoint(virtualMousePosition);
         }
         else
         {
@@ -100,19 +152,63 @@ public class MiniGame_Drawing : MonoBehaviour
     private void OnMouseUp(InputAction.CallbackContext context)
     {
         isDrawing = false;
+
+        Cursor.visible = true; // Возвращаем системный курсор
+
+        // Выключаем визуальный курсор, когда не рисуем
+        if (brushCursor != null) brushCursor.SetActive(false);
+
+        // Разрешаем начать новую попытку замыкания фигуры следующим штрихом
+        ResetStrokeState();
     }
 
     private void Update()
     {
-        if (isDrawing)
+        if (isDrawing && !hasFinished)
         {
-            Vector2 currentPos = GetMouseWorldPosition();
+            // Получаем реальную, ровную позицию мыши от ОС
+            Vector2 realMousePos = GetMouseWorldPosition();
 
-            if (Vector2.Distance(currentPos, lastDrawPosition) >= minDistanceBetweenPoints)
+            // Считаем, насколько сдвинулась мышь с последнего кадра
+            float distanceMoved = Vector2.Distance(realMousePos, lastDrawPosition);
+
+            // Генерируем дрожание на основе ВРЕМЕНИ. 
+            // Рука дрожит, даже если мышь неподвижна!!!
+            float noiseX = Mathf.PerlinNoise(Time.time * trembleFrequency, 0f);
+            float noiseY = Mathf.PerlinNoise(Time.time * trembleFrequency, 100f);
+
+            float offsetX = (noiseX - 0.5f) * 2f * trembleAmplitude;
+            float offsetY = (noiseY - 0.5f) * 2f * trembleAmplitude;
+
+            // Виртуальная позиция = Реальная мышь + Дрожание
+            virtualMousePosition = realMousePos + new Vector2(offsetX, offsetY);
+
+            // Двигаем визуальный курсор туда, где "на самом деле" находится кисть
+            if (brushCursor != null)
             {
-                Debug.Log($"Рисуем линию к: {currentPos}");
-                DrawLine(lastDrawPosition, currentPos);
-                lastDrawPosition = currentPos;
+                brushCursor.transform.position = new Vector3(virtualMousePosition.x, virtualMousePosition.y, brushCursor.transform.position.z);
+            }
+
+            // Рисуем, только если "дрожащая" кисть сдвинулась достаточно далеко от последней точки
+            if (Vector2.Distance(virtualMousePosition, lastDrawPosition) >= minDistanceBetweenPoints)
+            {
+                DrawLine(lastDrawPosition, virtualMousePosition);
+                lastDrawPosition = virtualMousePosition;
+            }
+
+            // Логика буферной зоны
+            float distanceToStart = Vector2.Distance(lastDrawPosition, firstDrawPosition);
+            float exitRadius = firstDrawRadius * 1.5f;
+
+            if (distanceToStart > exitRadius)
+            {
+                isDrawOutsideFirstDrawRadius = true;
+            }
+
+            // Проверка замыкания
+            if (distanceToStart <= firstDrawRadius && isDrawOutsideFirstDrawRadius)
+            {
+                EndGame();
             }
         }
     }
@@ -221,5 +317,35 @@ public class MiniGame_Drawing : MonoBehaviour
         int textureY = Mathf.RoundToInt((localPos.y * pixelsPerUnit) + (textureSize / 2f));
 
         return new Vector2(textureX, textureY);
+    }
+
+    private void EndGame()
+    {
+        hasFinished = true;
+        isDrawing = false;
+
+        // Возвращаем курсор и убираем кисть
+        Cursor.visible = true;
+        if (brushCursor != null) brushCursor.SetActive(false);
+
+        Debug.Log("МИНИ-ИГРА ЗАВЕРШЕНА: Фигура замкнута!");
+
+        // Сообщаем менеджеру, что мини-игра закончена ===
+        GameEvents.MinigameFinished();
+
+        // Опционально: можно отключить этот скрипт, чтобы он точно ничего не делал
+        // this.enabled = false; 
+    }
+
+    // Визуальный маркер в редакторе
+    private void OnDrawGizmos()
+    {
+        // Рисуем целевую зону (зеленая)
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(firstDrawPosition, firstDrawRadius);
+
+        // Рисуем буферную зону "выхода" (желтая), чтобы видеть, как работает логика
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(firstDrawPosition, firstDrawRadius * 1.5f);
     }
 }
