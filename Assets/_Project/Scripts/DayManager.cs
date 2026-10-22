@@ -38,6 +38,12 @@ public class DayManager : MonoBehaviour
 
     private void OnDisable()
     {
+        if (inputActions != null)
+        {
+            inputActions.Day.Disable();
+            inputActions.Night.Disable();
+        }
+
         GameEvents.OnMinigameFinished -= HandleMinigameFinished;
     }
 
