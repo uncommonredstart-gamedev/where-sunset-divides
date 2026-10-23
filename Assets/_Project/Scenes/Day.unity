@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   minigamesPrefabs:
-  - {fileID: 3736215821745932789, guid: eb6556950d71fe945bcd6cc6be2814bf, type: 3}
+  - {fileID: 6629871204540901456, guid: 146d5b82fcefb994a956f1033ab5546f, type: 3}
   - {fileID: 3736215821745932789, guid: eb6556950d71fe945bcd6cc6be2814bf, type: 3}
   - {fileID: 3736215821745932789, guid: eb6556950d71fe945bcd6cc6be2814bf, type: 3}
   spawnPoint: {fileID: 0}
@@ -180,6 +180,7 @@ GameObject:
   - component: {fileID: 1174933519}
   - component: {fileID: 1174933518}
   - component: {fileID: 1174933521}
+  - component: {fileID: 1174933522}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -305,6 +306,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1174933522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174933517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a18df89a996297f43805cca680f1fac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  offset: {x: 3, y: 0, z: -10}
+  smoothSpeed: 5
+  fixedY: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
