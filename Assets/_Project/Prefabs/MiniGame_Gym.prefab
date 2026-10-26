@@ -1155,12 +1155,24 @@ PrefabInstance:
       value: GymPlayer
       objectReference: {fileID: 0}
     - target: {fileID: 3203010214852005543, guid: 3041a5e7096e6e6429a7b4e07bf730c6, type: 3}
+      propertyPath: maxSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3203010214852005543, guid: 3041a5e7096e6e6429a7b4e07bf730c6, type: 3}
+      propertyPath: maxClickCount
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 3203010214852005543, guid: 3041a5e7096e6e6429a7b4e07bf730c6, type: 3}
+      propertyPath: slowdownForce
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3203010214852005543, guid: 3041a5e7096e6e6429a7b4e07bf730c6, type: 3}
       propertyPath: speedPerClick
       value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 3203010214852005543, guid: 3041a5e7096e6e6429a7b4e07bf730c6, type: 3}
       propertyPath: passiveDeceleration
-      value: 0.02
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -26,8 +26,19 @@ public static class GameEvents
     // Событие, при котором мини-игра говорит камере, за кем теперь следить
     public static event Action<Transform> OnSetCameraTarget;
 
+    // Метод-обертка над событием OnSetCameraTarget
     public static void SetCameraTarget(Transform target)
     {
         OnSetCameraTarget?.Invoke(target);
+    }
+
+
+    // Событие, при котором игрок во время мини-игры ФИЗКУЛЬТУРА исчерпал лимит кликов и его скорость упала до 0
+    public static event Action OnPlayerExhausted;
+
+    // Метод-обертка над событием OnPlayerExhausted
+    public static void PlayerExhausted()
+    {
+        OnPlayerExhausted?.Invoke();
     }
 }

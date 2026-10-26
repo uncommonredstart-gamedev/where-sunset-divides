@@ -166,7 +166,7 @@ MonoBehaviour:
   minigamesPrefabs:
   - {fileID: 6629871204540901456, guid: 146d5b82fcefb994a956f1033ab5546f, type: 3}
   - {fileID: 3736215821745932789, guid: eb6556950d71fe945bcd6cc6be2814bf, type: 3}
-  - {fileID: 3736215821745932789, guid: eb6556950d71fe945bcd6cc6be2814bf, type: 3}
+  - {fileID: 4491922296819579943, guid: 746722d65eab5e84b9e8a044a030012f, type: 3}
   spawnPoint: {fileID: 0}
 --- !u!1 &1174933517
 GameObject:

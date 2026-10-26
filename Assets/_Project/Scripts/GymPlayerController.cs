@@ -13,8 +13,11 @@ public class GymPlayerController : MonoBehaviour
     [Tooltip("Пассивное замедление (трение воздуха/усталость)")]
     public float passiveDeceleration = 0.5f;
 
-    [Tooltip("Сила замедления при нахождении рядом с NPC")]
-    public float npcSlowdownForce = 3f;
+    [Tooltip("Сила активного замедления при преодолении порога в количество кликов")]
+    public float slowdownForce = 3f;
+
+    [Tooltip("Максимальное количество кликов, после которого будет активировано активное замедление")]
+    public int maxClickCount = 20;
 
     [Header("Настройки рендера")]
     public int sortingOrder = 10;
@@ -24,7 +27,8 @@ public class GymPlayerController : MonoBehaviour
     private PlayerInputActions inputActions;
 
     private float currentSpeed = 0f;
-    private bool isNearNPC = false;
+    private int currentClickCount = 0;
+    private bool hasExhausted = false;
 
     private void Awake()
     {
@@ -55,6 +59,7 @@ public class GymPlayerController : MonoBehaviour
     /// </summary>
     private void OnClick(InputAction.CallbackContext context)
     {
+        currentClickCount++;
         currentSpeed += speedPerClick;
 
         // Ограничиваем максимумом
@@ -64,44 +69,37 @@ public class GymPlayerController : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Триггер от NPC-бегунов
-    /// </summary>
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("GymNPC"))
-        {
-            isNearNPC = true;
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("GymNPC"))
-        {
-            isNearNPC = false;
-        }
-    }
-
     private void FixedUpdate()
     {
+        if (currentClickCount == maxClickCount) Debug.Log("Максимальное количество кликов достигнуто! Замедление активировано.");
         // Применяем замедления
-        if (isNearNPC)
+        if (currentClickCount > maxClickCount)
         {
-            // Рядом с NPC — сильное замедление
-            currentSpeed -= npcSlowdownForce * Time.fixedDeltaTime;
+            // Достигнут лимит кликов — сильное замедление
+            currentSpeed -= slowdownForce * Time.fixedDeltaTime;
         }
         else
         {
-            // Вдали от NPC — лёгкое пассивное замедление
+            // Лимит кликов не достигнут — лёгкое пассивное замедление
             currentSpeed -= passiveDeceleration * Time.fixedDeltaTime;
         }
 
-        // Не даём скорости уйти в минус (героиня не бежит назад)
-        if (currentSpeed < 0f)
+        // Проверка остановки
+        if (currentSpeed <= 0f)
         {
             currentSpeed = 0f;
-            // TODO: Здесь позже будет триггер "героиня остановилась → падает"
+
+            // Если мы остановились И при этом исчерпали лимит кликов И еще не сообщали об этом
+            if (currentClickCount >= maxClickCount && !hasExhausted)
+            {
+                hasExhausted = true;
+                Debug.Log("Героиня выдохлась и остановилась!");
+
+                // Запускаем событие "истощения" игрока
+                GameEvents.PlayerExhausted();
+
+                // TODO: Здесь позже будет запуск анимации падения
+            }
         }
 
         // Двигаем игрока вправо

@@ -16,7 +16,7 @@ public class DayCameraFollow : MonoBehaviour
 
     private void OnEnable()
     {
-        // Подписываемся на команду "Следи за этим!"
+        // Подписываемся на команду слежения за таргетом
         GameEvents.OnSetCameraTarget += SetNewTarget;
 
         // Подписываемся на конец мини-игры, чтобы сбросить цель
@@ -37,6 +37,9 @@ public class DayCameraFollow : MonoBehaviour
     private void ResetTarget()
     {
         target = null; // Когда мини-игра кончилась, камера останавливается
+
+        // Телепортируем камеру на стартовую позицию
+        transform.position = new Vector3(0f, 0f, -10f);
     }
 
     private void LateUpdate()
