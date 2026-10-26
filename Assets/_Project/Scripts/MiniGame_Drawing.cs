@@ -68,6 +68,7 @@ public class MiniGame_Drawing : MonoBehaviour
     {
         inputActions.Day.Click.started -= OnMouseDown;
         inputActions.Day.Click.canceled -= OnMouseUp;
+        inputActions.Day.Disable();
 
         Cursor.visible = true;
     }

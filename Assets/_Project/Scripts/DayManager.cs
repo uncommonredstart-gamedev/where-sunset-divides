@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DayManager : MonoBehaviour
 {
@@ -76,8 +77,7 @@ public class DayManager : MonoBehaviour
         inputActions.Day.Disable();
         inputActions.Night.Enable();
 
-        // Здесь позже будет вызов SceneLoader для загрузки сцены Sunset
-        // SceneManager.LoadScene("Sunset", LoadSceneMode.Additive);
+        SceneManager.LoadScene("Sunset");
     }
 
 
