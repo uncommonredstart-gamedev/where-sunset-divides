@@ -86,13 +86,6 @@ public class DayManager : MonoBehaviour
     /// </summary>
     private void SpawnNextMinigame()
     {
-        // Если мини-игры закончились - завершаем день
-        if (activeMiniGameIndex >= minigamesPrefabs.Count)
-        {
-            EndDayPhase();
-            return;
-        }
-
         // Определяем, куда спавнить мини-игру
         Vector3 spawnPos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
 
@@ -109,6 +102,13 @@ public class DayManager : MonoBehaviour
     /// </summary>
     private void HandleMinigameFinished()
     {
+        // Если мини-игры закончились - завершаем день
+        if (activeMiniGameIndex >= minigamesPrefabs.Count)
+        {
+            EndDayPhase();
+            return;
+        }
+
         Debug.Log("Мини-игра завершена. Переход к следующей...");
 
         // Уничтожаем старую мини-игру
