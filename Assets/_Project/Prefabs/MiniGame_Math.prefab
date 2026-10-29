@@ -438,7 +438,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1384725425813524619, guid: 204e1002fb2f29047931e6ef3919f616, type: 3}
       propertyPath: duration
-      value: 5
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1384725425813524619, guid: 204e1002fb2f29047931e6ef3919f616, type: 3}
       propertyPath: timerText

@@ -257,9 +257,9 @@ MonoBehaviour:
   - {fileID: 1177578112082225661, guid: 6d100ef21ae2a044cbe07e9c2645dd62, type: 3}
   - {fileID: 1563620848058282944, guid: ef6b3566204829f49a64e16da2620a72, type: 3}
   - {fileID: -587994349203448363, guid: a07fa41ff85d1b34fa44594895adb10b, type: 3}
-  frameDisplayDuration: 3
-  fadeDuration: 1
-  pauseBetweenFrames: 1
+  frameDisplayDuration: 2
+  fadeDuration: 0.5
+  pauseBetweenFrames: 0.5
   backgroundImage: {fileID: 1872126160}
   startBackgroundColor: {r: 0.72892123, g: 0.8057447, b: 0.85660374, a: 1}
   midBackgroundColor: {r: 0.93207544, g: 0.52353853, b: 0.16707003, a: 1}
@@ -371,6 +371,7 @@ GameObject:
   - component: {fileID: 1339395847}
   - component: {fileID: 1339395846}
   - component: {fileID: 1339395845}
+  - component: {fileID: 1339395848}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -452,6 +453,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1339395848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339395844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1495856869
 GameObject:
   m_ObjectHideFlags: 0

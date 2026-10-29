@@ -24,6 +24,12 @@ public class YSort : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private int baseLayerValue;
 
+    public void SetBaseLayer(string newBaseLayer)
+    {
+        baseLayer = newBaseLayer;
+        baseLayerValue = SortingLayer.NameToID(baseLayer);
+    }
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
