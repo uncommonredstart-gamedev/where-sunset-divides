@@ -1,7 +1,11 @@
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 
 public class Collectible : MonoBehaviour
 {
+    [Header("Данные предмета")]
+    [Tooltip("Ссылка на ScriptableObject с данными этого предмета")]
+    public CollectibleItemData itemData;
 
     [Header("Настройки подбора")]
     [Tooltip("Радиус, с которого можно подобрать предмет при клике")]
@@ -16,6 +20,8 @@ public class Collectible : MonoBehaviour
     [Tooltip("Скорость уменьшения (растворения) предмета")]
     public float fadeOutSpeed = 5f;
 
+    private SpriteRenderer rend;
+
     private float startScale;
     private float currentScale;
 
@@ -27,6 +33,14 @@ public class Collectible : MonoBehaviour
         // Запоминаем начальный масштаб КОРНЯ
         startScale = transform.localScale.x;
         currentScale = startScale;
+
+        rend = visualsObject.GetComponent<SpriteRenderer>();
+
+        // Если данные назначены, применяем их спрайт к визуальной части
+        if (itemData != null && rend != null && itemData.icon != null)
+        {
+            rend.sprite = itemData.icon;
+        }
     }
 
     private void OnEnable()
@@ -60,6 +74,22 @@ public class Collectible : MonoBehaviour
         {
             isPlayerNearby = false;
             if (promptObject != null) promptObject.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Назначает данные предмета и применяет их визуальную часть.
+    /// Вызывается спавнером сразу после Instantiate.
+    /// </summary>
+    public void SetItemData(CollectibleItemData newData)
+    {
+        itemData = newData;
+
+        if (itemData == null) return;
+
+        if (rend != null && itemData.icon != null)
+        {
+            rend.sprite = itemData.icon;
         }
     }
 

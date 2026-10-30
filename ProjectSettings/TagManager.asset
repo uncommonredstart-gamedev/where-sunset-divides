@@ -16,8 +16,8 @@ TagManager:
   - Interactable
   - Trigger
   - MapBoundary
-  - 
-  - 
+  - NightObstacle
+  - NightCollectible
   - 
   - 
   - 
