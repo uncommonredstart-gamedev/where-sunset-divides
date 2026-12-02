@@ -1,33 +1,42 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Настройки движения")]
-    [Tooltip("Скорость передвижения в единицах в секунду")]
+    [Header("Настройки")]
     public float moveSpeed = 5f;
+    public bool flipRightSpriteToLeft = true;
 
-    [Header("Защита границ карты")]
-    [Tooltip("Слой, на котором висит коллайдер границ карты (например, MapBoundary)")]
+    [Header("Слои")]
+    [Tooltip("Слой границ карты")]
     public LayerMask boundaryLayerMask;
+    [Tooltip("Слой препятствий (деревья, камни, кусты)")]
+    public LayerMask obstacleLayerMask;
 
-    [Tooltip("Небольшой запас для Raycast границы")]
+    [Header("Параметры проверки")]
     public float boundaryCheckMargin = 0.1f;
 
     private PlayerInputActions inputActions;
     private Rigidbody2D rb;
-    private Collider2D col;
-    private Vector2 moveInput;
+    private Animator animator;
 
-    private List<RaycastHit2D> hitBuffer = new List<RaycastHit2D>();
-    private const float skinWidth = 0.01f;
+    private Vector2 movementInput;
+    private Vector2 lastMoveDirection = Vector2.down;
+
+    // Для проверки столкновений с окружением
+    private ContactFilter2D contactFilter;
+    private RaycastHit2D[] hitBuffer = new RaycastHit2D[8];
 
     private void Awake()
     {
         inputActions = new PlayerInputActions();
         rb = GetComponent<Rigidbody2D>();
-        col = GetComponent<Collider2D>();
+        animator = GetComponent<Animator>();
+
+        // Настраиваем фильтр: проверяем только слой препятствий, игнорируем триггеры
+        contactFilter.useTriggers = false;
+        contactFilter.SetLayerMask(obstacleLayerMask);
+        contactFilter.useLayerMask = true;
     }
 
     private void OnEnable()
@@ -48,7 +57,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        moveInput = context.ReadValue<Vector2>();
+        movementInput = context.ReadValue<Vector2>().normalized;
     }
 
     private void OnInteract(InputAction.CallbackContext context)
@@ -58,99 +67,87 @@ public class PlayerController : MonoBehaviour
         GameEvents.PlayerInteract(mouseWorldPosition);
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        if (moveInput.sqrMagnitude == 0) return;
-
-        // Рассчитываем желаемое движение
-        Vector2 movement = moveInput.normalized * moveSpeed * Time.fixedDeltaTime;
-        Vector2 direction = movement.normalized;
-        float distance = movement.magnitude;
-
-        // Проверка границ карты через Raycast
-        RaycastHit2D boundaryHit = Physics2D.Raycast(rb.position, direction, distance + boundaryCheckMargin, boundaryLayerMask);
-        if (boundaryHit.collider != null)
+        if (movementInput.sqrMagnitude > 0.01f)
         {
-            // Жёстко ограничиваем дистанцию
-            distance = Mathf.Max(0f, boundaryHit.distance - skinWidth);
+            lastMoveDirection = movementInput;
         }
 
-        // Проверка окружения
-        Vector2 normal = Vector2.zero;
-        hitBuffer.Clear();
-
-        // Сканируем только на оставшуюся дистанцию
-        int hitCount = col.Cast(direction, hitBuffer, distance);
-
-        if (hitCount > 0)
-        {
-            float minDistance = distance;
-
-            for (int i = 0; i < hitCount; i++)
-            {
-                RaycastHit2D hitObject = hitBuffer[i];
-                if (hitObject.collider.isTrigger) continue;
-
-                if (hitObject.distance < minDistance)
-                {
-                    minDistance = hitObject.distance;
-                    normal = hitObject.normal;
-                }
-            }
-
-            distance = minDistance - skinWidth;
-        }
-
-        // Применяем движение и скольжение
-        Vector2 finalMovement = direction * distance;
-
-        if (normal != Vector2.zero && distance < movement.magnitude)
-        {
-            // Мы уперлись в препятствие: вычисляем скольжение
-            Vector2 blockedMovement = Vector2.Dot(movement, normal) * normal;
-            Vector2 slideMovement = movement - blockedMovement;
-
-            // Добавляем скольжение к безопасному движению вперёд
-            finalMovement = (direction * distance) + slideMovement;
-        }
-
-        // Применяем итоговый вектор
-        if (finalMovement.sqrMagnitude > 0)
-        {
-            rb.MovePosition(rb.position + finalMovement);
-        }
-
-        // Проверка застревания
-        CheckAndResolveStuck();
+        UpdateAnimator();
     }
 
-    /// <summary>
-    /// Проверка застревания Rigidbody персонажа внутри коллайдеров
-    /// </summary>
-    private void CheckAndResolveStuck()
+    private void FixedUpdate()
     {
-        // Сканируем очень маленькую область (только если реально застряли)
-        Collider2D[] overlaps = Physics2D.OverlapCircleAll(rb.position, 0.02f);
+        if (movementInput == Vector2.zero) return;
 
-        foreach (var overlap in overlaps)
+        Vector2 moveVector = movementInput * moveSpeed * Time.fixedDeltaTime;
+        float maxDistance = moveVector.magnitude;
+
+        // ПРОВЕРКА ГРАНИЦ КАРТЫ
+        Collider2D col = GetComponent<Collider2D>();
+        Vector2 castOrigin = rb.position;
+        if (col is CircleCollider2D circle) castOrigin += circle.offset;
+
+        RaycastHit2D boundaryHit = Physics2D.Raycast(castOrigin, movementInput, maxDistance + boundaryCheckMargin, boundaryLayerMask);
+
+        if (boundaryHit.collider != null)
         {
-            if (overlap.gameObject == gameObject || overlap.isTrigger) continue;
-
-            // Игнорируем границы карты здесь, они обрабатываются Raycast'ом
-            if ((boundaryLayerMask.value & (1 << overlap.gameObject.layer)) != 0) continue;
-
-            // Находим ближайшую точку на поверхности коллайдера
-            Vector2 closestPoint = overlap.ClosestPoint(rb.position);
-
-            // Вектор выталкивания направлен ОТ ближайшей точки поверхности К игроку
-            Vector2 pushDirection = (rb.position - closestPoint).normalized;
-
-            if (pushDirection != Vector2.zero)
-            {
-                // Выталкиваем наружу
-                rb.MovePosition(rb.position + pushDirection * (skinWidth * 3f));
-            }
-            break;
+            maxDistance = Mathf.Max(0f, boundaryHit.distance - 0.01f);
+            moveVector = movementInput * maxDistance;
         }
+
+        // ПРОВЕРКА ОКРУЖЕНИЯ (деревья, камни)
+        if (maxDistance > 0)
+        {
+            int hitCount = rb.Cast(moveVector, contactFilter, hitBuffer, maxDistance);
+
+            if (hitCount > 0)
+            {
+                // Находим ближайшее препятствие и его нормаль
+                float minDistance = maxDistance;
+                Vector2 hitNormal = Vector2.zero;
+
+                for (int i = 0; i < hitCount; i++)
+                {
+                    if (hitBuffer[i].distance < minDistance)
+                    {
+                        minDistance = hitBuffer[i].distance;
+                        hitNormal = hitBuffer[i].normal;
+                    }
+                }
+
+                // Двигаемся до препятствия
+                float safeDistance = Mathf.Max(0f, minDistance - 0.01f);
+                rb.MovePosition(rb.position + movementInput * safeDistance);
+
+                // СКОЛЬЖЕНИЕ ВДОЛЬ ПОВЕРХНОСТИ
+                // Вычисляем, какая часть движения "уходит в стену"
+                float dot = Vector2.Dot(movementInput, hitNormal);
+                Vector2 blockedMovement = dot * hitNormal;
+
+                // Вычитаем заблокированную часть и получаем скольжение
+                Vector2 slideDirection = movementInput - blockedMovement;
+
+                if (slideDirection.sqrMagnitude > 0.01f)
+                {
+                    slideDirection.Normalize();
+                    float slideDistance = moveSpeed * Time.fixedDeltaTime;
+                    rb.MovePosition(rb.position + slideDirection * slideDistance);
+                }
+
+                return; // Завершаем кадр, чтобы не было двойного движения
+            }
+        }
+
+        // ДВИЖЕНИЕ (если нет столкновений)
+        rb.MovePosition(rb.position + moveVector);
+    }
+
+    private void UpdateAnimator()
+    {
+        animator.SetFloat("MoveX", lastMoveDirection.x);
+        animator.SetFloat("MoveY", lastMoveDirection.y);
+        animator.SetFloat("Speed", movementInput.sqrMagnitude);
     }
 }

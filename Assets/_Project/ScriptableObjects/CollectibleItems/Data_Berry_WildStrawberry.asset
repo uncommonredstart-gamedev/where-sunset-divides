@@ -13,8 +13,26 @@ MonoBehaviour:
   m_Name: Data_Berry_WildStrawberry
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleItemData
   itemID: berry_wildstrawberry
-  displayName: "\u0412\u043E\u0434\u044F\u043D\u0438\u0441\u0442\u0430\u044F \u0437\u0435\u043C\u043B\u044F\u043D\u0438\u043A\u0430"
+  displayName:
+    m_TableReference:
+      m_TableCollectionName: GUID:2b2b16098fa555b468b423776e54a0e7
+    m_TableEntryReference:
+      m_KeyId: 1051196383232
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   category: 1
   icon: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  description: "\u0412\u043E\u0442 \u0442\u0430\u043A\u0430\u044F \u0432\u043E\u0442
-    \u0437\u0435\u043C\u043B\u044F\u043D\u0438\u043A\u0430!"
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:2b2b16098fa555b468b423776e54a0e7
+    m_TableEntryReference:
+      m_KeyId: 1051196383232
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

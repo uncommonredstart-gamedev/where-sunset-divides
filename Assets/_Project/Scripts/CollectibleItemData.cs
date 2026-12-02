@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(fileName = "New Item", menuName = "ScriptableObjects/CollectibleItemData", order = 1)]
 public class CollectibleItemData : ScriptableObject
@@ -8,7 +9,7 @@ public class CollectibleItemData : ScriptableObject
     public string itemID;
 
     [Tooltip("Отображаемое имя предмета")]
-    public string displayName;
+    public LocalizedString displayName;
 
     [Header("Классификация")]
     [Tooltip("Категория предмета (для крафта и группировки)")]
@@ -17,9 +18,21 @@ public class CollectibleItemData : ScriptableObject
     [Tooltip("Иконка предмета для инвентаря или подсказок")]
     public Sprite icon;
 
+    [Tooltip("Изображение предмета в мировом пространстве")]
+    public Sprite worldSprite;
+
     [Tooltip("Краткое описание")]
-    [TextArea(3, 5)]
-    public string description;
+    public LocalizedString description;
+
+    //public CollectibleItemData()
+    //{
+    //    itemID = "none";
+    //    displayName = new LocalizedString();
+    //    category = ItemCategory.None;
+    //    icon = null;
+    //    worldSprite = null;
+    //    description = new LocalizedString();
+    //}
 }
 
 public enum ItemCategory

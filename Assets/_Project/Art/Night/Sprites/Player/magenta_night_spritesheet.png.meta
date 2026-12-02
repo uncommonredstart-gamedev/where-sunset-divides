@@ -1,0 +1,589 @@
+fileFormatVersion: 2
+guid: b010306b75dd48b4da6d5765c625c3d4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3854624118845492602
+    second: magenta_night_spritesheet_0
+  - first:
+      213: 2454340314087574216
+    second: magenta_night_spritesheet_1
+  - first:
+      213: 3938559661216633327
+    second: magenta_night_spritesheet_2
+  - first:
+      213: 2298470535122591232
+    second: magenta_night_spritesheet_3
+  - first:
+      213: 6305926956854449650
+    second: magenta_night_spritesheet_4
+  - first:
+      213: -9145358998475521063
+    second: magenta_night_spritesheet_5
+  - first:
+      213: -5942519822008290539
+    second: magenta_night_spritesheet_6
+  - first:
+      213: -3899652651323749045
+    second: magenta_night_spritesheet_7
+  - first:
+      213: 918003173474930452
+    second: magenta_night_spritesheet_8
+  - first:
+      213: 2918497517045401462
+    second: magenta_night_spritesheet_9
+  - first:
+      213: -6802091094894808025
+    second: magenta_night_spritesheet_10
+  - first:
+      213: -3669776919152782844
+    second: magenta_night_spritesheet_11
+  - first:
+      213: -5560903944723295290
+    second: magenta_night_spritesheet_12
+  - first:
+      213: 1546869781572845602
+    second: magenta_night_spritesheet_13
+  - first:
+      213: -2937344333932810158
+    second: magenta_night_spritesheet_14
+  - first:
+      213: 171047613371049242
+    second: magenta_night_spritesheet_15
+  - first:
+      213: -2008420288087716846
+    second: magenta_night_spritesheet_16
+  - first:
+      213: 1004178054505892883
+    second: magenta_night_spritesheet_17
+  - first:
+      213: 884555172782961637
+    second: magenta_night_spritesheet_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: magenta_night_idle_front_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1548
+        width: 412
+        height: 487
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682bf8d59cf918ac0800000000000000
+      internalID: -3854624118845492602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_front_4
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 1044
+        width: 399
+        height: 505
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ca4c1313819f0220800000000000000
+      internalID: 2454340314087574216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_front_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1051
+        width: 410
+        height: 488
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1108df42398a630800000000000000
+      internalID: 3938559661216633327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_front_1
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1051
+        width: 406
+        height: 488
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e1fac16cec5ef10800000000000000
+      internalID: 2298470535122591232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_front_2
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 1051
+        width: 403
+        height: 497
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f59ed23827238750800000000000000
+      internalID: 6305926956854449650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_front_3
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 1045
+        width: 402
+        height: 502
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3c170f178251180800000000000000
+      internalID: -9145358998475521063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_back_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 556
+        width: 411
+        height: 484
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5137a7ae4bde78da0800000000000000
+      internalID: -5942519822008290539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_back_1
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 552
+        width: 409
+        height: 487
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f87a1c5076dbc00800000000000000
+      internalID: 918003173474930452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_back_2
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 557
+        width: 408
+        height: 486
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 677c9556706908820800000000000000
+      internalID: 2918497517045401462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_back_3
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 554
+        width: 403
+        height: 486
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72472fe203e1a91a0800000000000000
+      internalID: -6802091094894808025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_back_4
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 553
+        width: 392
+        height: 489
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40298f8d555521dc0800000000000000
+      internalID: -3669776919152782844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 51
+        width: 247
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c313b04353b3d2b0800000000000000
+      internalID: -5560903944723295290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_1
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 52
+        width: 247
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2208f64eed5977510800000000000000
+      internalID: 1546869781572845602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 52
+        width: 247
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250bde814e47c37d0800000000000000
+      internalID: -2937344333932810158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_3
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 51
+        width: 246
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15e8aae5eeaf5200800000000000000
+      internalID: 171047613371049242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_4
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 48
+        width: 246
+        height: 488
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c08d89368a024e0800000000000000
+      internalID: -2008420288087716846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_5
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 49
+        width: 245
+        height: 487
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c0116ce9e8fed00800000000000000
+      internalID: 1004178054505892883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magenta_night_walk_side_6
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 45
+        width: 245
+        height: 494
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e376f93e32964c00800000000000000
+      internalID: 884555172782961637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 647ef5f1667d5e344beede4e019007b2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      magenta_night_idle_front_0: -3854624118845492602
+      magenta_night_spritesheet_7: -3899652651323749045
+      magenta_night_walk_back_0: -5942519822008290539
+      magenta_night_walk_back_1: 918003173474930452
+      magenta_night_walk_back_2: 2918497517045401462
+      magenta_night_walk_back_3: -6802091094894808025
+      magenta_night_walk_back_4: -3669776919152782844
+      magenta_night_walk_front_0: 3938559661216633327
+      magenta_night_walk_front_1: 2298470535122591232
+      magenta_night_walk_front_2: 6305926956854449650
+      magenta_night_walk_front_3: -9145358998475521063
+      magenta_night_walk_front_4: 2454340314087574216
+      magenta_night_walk_side_0: -5560903944723295290
+      magenta_night_walk_side_1: 1546869781572845602
+      magenta_night_walk_side_2: -2937344333932810158
+      magenta_night_walk_side_3: 171047613371049242
+      magenta_night_walk_side_4: -2008420288087716846
+      magenta_night_walk_side_5: 1004178054505892883
+      magenta_night_walk_side_6: 884555172782961637
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

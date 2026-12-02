@@ -13,8 +13,26 @@ MonoBehaviour:
   m_Name: Data_Berry_Cloudberry
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleItemData
   itemID: berry_cloudberry
-  displayName: "\u041D\u0435\u0431\u0435\u0441\u043D\u0430\u044F \u043C\u043E\u0440\u043E\u0448\u043A\u0430"
+  displayName:
+    m_TableReference:
+      m_TableCollectionName: GUID:2b2b16098fa555b468b423776e54a0e7
+    m_TableEntryReference:
+      m_KeyId: 684517744640
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   category: 1
   icon: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  description: "\u0412\u043E\u0442 \u0442\u0430\u043A\u0430\u044F \u0432\u043E\u0442
-    \u043C\u043E\u0440\u043E\u0448\u043A\u0430!"
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:2b2b16098fa555b468b423776e54a0e7
+    m_TableEntryReference:
+      m_KeyId: 684517744640
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

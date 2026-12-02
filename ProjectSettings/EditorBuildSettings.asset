@@ -15,6 +15,8 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Night.unity
     guid: 5cdc530e0948ce04ba40415e0d83a604
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 69fe2c3a5cfd3f54e94c42a02dc68c37, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: edae1fbaaec63b545812b4ae82263c83, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 986a25966df8ffd46bf873c8b7234592, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 1ab64c14ca395424ba61592c2ac99882, type: 2}
   m_UseUCBPForAssetBundles: 0

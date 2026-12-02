@@ -41,4 +41,12 @@ public static class GameEvents
     {
         OnPlayerExhausted?.Invoke();
     }
+
+
+    public static event Action<string> OnChangeInventoryLocale;
+
+    public static void ChangeInventoryLocale(string localeCode)
+    {
+        OnChangeInventoryLocale?.Invoke(localeCode);
+    }
 }

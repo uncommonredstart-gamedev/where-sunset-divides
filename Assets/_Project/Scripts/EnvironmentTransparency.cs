@@ -35,7 +35,7 @@ public class EnvironmentTransparency : MonoBehaviour
         currentAlpha = originalColor.a;
 
         // Находим игрока один раз
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        GameObject player = GameObject.FindGameObjectWithTag("PlayerFeetPivot");
         if (player != null)
         {
             playerTransform = player.transform;
@@ -44,8 +44,7 @@ public class EnvironmentTransparency : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //Debug.Log($"Пересечение с тегом: {collision.tag}");
-        // Проверяем, что это игрок (по тегу, не по имени!)
+        // Проверяем, что это игрок
         if (collision.CompareTag("Player"))
         {
             CheckPlayerPosition();

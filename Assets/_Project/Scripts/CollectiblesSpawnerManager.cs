@@ -191,19 +191,21 @@ public class CollectiblesSpawnerManager : MonoBehaviour
             // Берем случайный ресурс из допустимых для спавна в этой конкретной точке entry.point
             CollectibleItemData chosen = entry.itemsData[UnityEngine.Random.Range(0, entry.itemsData.Count)];
 
-            foreach (var itemData in entry.itemsData)
-            {
-                if (itemData == null) continue;
+            Collectible spawned = Instantiate(
+                collectiblePrefab,
+                entry.point.position,
+                entry.point.rotation,
+                transform
+            );
 
-                Collectible spawned = Instantiate(
-                    collectiblePrefab,
-                    entry.point.position,
-                    entry.point.rotation,
-                    transform
-                );
+            spawned.SetItemData(chosen);
 
-                spawned.SetItemData(chosen);
-            }
+            //foreach (var itemData in entry.itemsData)
+            //{
+            //    if (itemData == null) continue;
+
+
+            //}
         }
     }
 

@@ -13,8 +13,26 @@ MonoBehaviour:
   m_Name: Data_Berry_Raspberry
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleItemData
   itemID: berry_raspberry
-  displayName: "\u0418\u0441\u043A\u0440\u044F\u0449\u0430\u044F\u0441\u044F \u043C\u0430\u043B\u0438\u043D\u0430"
+  displayName:
+    m_TableReference:
+      m_TableCollectionName: GUID:2b2b16098fa555b468b423776e54a0e7
+    m_TableEntryReference:
+      m_KeyId: 60073959424
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   category: 1
   icon: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  description: "\u0412\u043E\u0442 \u0442\u0430\u043A\u0430\u044F \u0432\u043E\u0442
-    \u043C\u0430\u043B\u0438\u043D\u0430!"
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:2b2b16098fa555b468b423776e54a0e7
+    m_TableEntryReference:
+      m_KeyId: 725896699830272
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

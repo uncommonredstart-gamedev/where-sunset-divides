@@ -1,5 +1,7 @@
 using NUnit.Framework.Interfaces;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class Collectible : MonoBehaviour
 {
@@ -20,6 +22,7 @@ public class Collectible : MonoBehaviour
     [Tooltip("Скорость уменьшения (растворения) предмета")]
     public float fadeOutSpeed = 5f;
 
+    private Inventory inventory;
     private SpriteRenderer rend;
 
     private float startScale;
@@ -41,6 +44,9 @@ public class Collectible : MonoBehaviour
         {
             rend.sprite = itemData.icon;
         }
+
+        // Находим объект инвентаря на сцене
+        inventory = FindFirstObjectByType<Inventory>();
     }
 
     private void OnEnable()
@@ -112,7 +118,15 @@ public class Collectible : MonoBehaviour
 
         if (promptObject != null) promptObject.SetActive(false);
 
-        Debug.Log($"Начато растворение: {gameObject.name}");
+        // Добавляем предмет в инвентарь
+        if (inventory != null && itemData != null)
+        {
+            inventory.AddItem(itemData, 1);
+        }
+
+        Debug.Log(LocalizationSettings.SelectedLocale);
+
+        Debug.Log($"Подобран предмет: {itemData.displayName.GetLocalizedString()}");
     }
 
     private void LateUpdate()
